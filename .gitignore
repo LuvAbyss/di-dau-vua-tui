@@ -3,3 +3,4 @@ __pycache__/
 .claude/
 .omc/
 *.docx
+data/community.csv
