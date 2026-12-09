@@ -1,9 +1,9 @@
-city,region,transport_hn,transport_hcm,lodging_per_night,food_per_day,activity_per_day,source_note
-Đà Lạt,Tây Nguyên,2400000,1400000,500000,250000,200000,Số liệu mẫu - thay bằng số tra từ Traveloka/Agoda/Foody kèm ngày lấy
-Phú Quốc,Nam Bộ,3200000,1800000,900000,350000,400000,Số liệu mẫu - thay bằng số tra từ Traveloka/Agoda/Foody kèm ngày lấy
-Đà Nẵng,Trung Bộ,2000000,1900000,600000,250000,250000,Số liệu mẫu - thay bằng số tra từ Traveloka/Agoda/Foody kèm ngày lấy
-Sa Pa,Tây Bắc,600000,3000000,500000,250000,250000,Số liệu mẫu - thay bằng số tra từ Vexere/Agoda/Foody kèm ngày lấy
-Hội An,Trung Bộ,2100000,2000000,550000,220000,200000,Số liệu mẫu - thay bằng số tra từ Traveloka/Agoda/Foody kèm ngày lấy
-Nha Trang,Trung Bộ,2500000,1500000,600000,280000,350000,Số liệu mẫu - thay bằng số tra từ Traveloka/Agoda/Foody kèm ngày lấy
-Huế,Trung Bộ,1900000,2000000,450000,200000,200000,Số liệu mẫu - thay bằng số tra từ Traveloka/Agoda/Foody kèm ngày lấy
-Hạ Long,Đông Bắc Bộ,400000,3200000,700000,300000,400000,Số liệu mẫu - thay bằng số tra từ Vexere/Agoda/Foody kèm ngày lấy
+city,region,transport_hn,transport_hcm,mode_hn,mode_hcm,lodging_per_night,food_per_day,activity_per_day,source_note
+Đà Lạt,Tây Nguyên,2400000,1400000,Máy bay,Máy bay,500000,250000,200000,Số liệu mẫu - thay bằng số tra từ Traveloka/Agoda/Foody kèm ngày lấy
+Phú Quốc,Nam Bộ,3200000,1800000,Máy bay,Máy bay,900000,350000,400000,Số liệu mẫu - thay bằng số tra từ Traveloka/Agoda/Foody kèm ngày lấy
+Đà Nẵng,Trung Bộ,2000000,1900000,Máy bay,Máy bay,600000,250000,250000,Số liệu mẫu - thay bằng số tra từ Traveloka/Agoda/Foody kèm ngày lấy
+Sa Pa,Tây Bắc,600000,3000000,Xe khách giường nằm,Máy bay + xe khách,500000,250000,250000,Số liệu mẫu - thay bằng số tra từ Vexere/Agoda/Foody kèm ngày lấy
+Hội An,Trung Bộ,2100000,2000000,Máy bay (bay Đà Nẵng),Máy bay (bay Đà Nẵng),550000,220000,200000,Số liệu mẫu - thay bằng số tra từ Traveloka/Agoda/Foody kèm ngày lấy
+Nha Trang,Trung Bộ,2500000,1500000,Máy bay,Máy bay,600000,280000,350000,Số liệu mẫu - thay bằng số tra từ Traveloka/Agoda/Foody kèm ngày lấy
+Huế,Trung Bộ,1900000,2000000,Máy bay,Máy bay,450000,200000,200000,Số liệu mẫu - thay bằng số tra từ Traveloka/Agoda/Foody kèm ngày lấy
+Hạ Long,Đông Bắc Bộ,400000,3200000,Xe limousine,Máy bay + xe khách,700000,300000,400000,Số liệu mẫu - thay bằng số tra từ Vexere/Agoda/Foody kèm ngày lấy

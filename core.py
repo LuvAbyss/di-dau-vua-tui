@@ -6,12 +6,18 @@ import pandas as pd
 STYLES = {"Tiết kiệm": 0.8, "Vừa phải": 1.0, "Thoải mái": 1.4}
 STYLE_ORDER = list(STYLES)
 ORIGIN_COL = {"Hà Nội": "transport_hn", "TP.HCM": "transport_hcm"}
+MODE_COL = {"Hà Nội": "mode_hn", "TP.HCM": "mode_hcm"}
 MILK_TEA = 45_000
 PHO = 50_000
 
 
 def money(x: float) -> str:
     return f"{x:,.0f}".replace(",", ".")
+
+
+def trip_len(days: int) -> str:
+    """Kiểu 3N2Đ (3 ngày 2 đêm)."""
+    return f"{days}N{days - 1}Đ" if days > 1 else "Đi về trong ngày"
 
 
 def load_cities(path="data/cities.csv") -> pd.DataFrame:
