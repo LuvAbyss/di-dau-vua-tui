@@ -40,7 +40,7 @@ st.set_page_config(page_title="Đi Đâu Vừa Túi", page_icon="🎒", layout="
 st.html("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
-:root{--navy:#2E4558;--blue:#6889B2;--bg:#F3F6FC;--accent:#B75F41;--muted:#4A5D72;--soft:#5B6B7D;--green:#2F9E6B;--yellow:#D99A1E;--red:#E0605A;}
+:root{--navy:#2E4558;--blue:#6889B2;--bg:#F6F6F3;--accent:#B75F41;--muted:#4A5D72;--ink:#16212C;--sky:#4E86B8;--soft:#5B6B7D;--green:#2F9E6B;--yellow:#D99A1E;--red:#E0605A;}
 html,body,[class*="st-"],.stMarkdown,button,input,h1,h2,h4{font-family:'Be Vietnam Pro',sans-serif;}
 [data-testid="stIconMaterial"]{font-family:'Material Symbols Rounded'!important;}
 header[data-testid="stHeader"],footer,#MainMenu{display:none;}
@@ -50,83 +50,88 @@ a{color:var(--accent);}
 [data-testid="stWidgetLabel"] p{color:var(--navy);font-weight:600;}
 [data-testid="stCaptionContainer"],.stRadio [data-testid="stCaptionContainer"] p{color:var(--soft)!important;}
 /* hero */
-.hero{position:relative;overflow:hidden;min-height:88vh;width:100vw;margin:-1rem 0 0 calc(50% - 50vw);color:#fff;background:var(--navy);}
+.hero{position:relative;overflow:hidden;min-height:82vh;width:100vw;margin:-1rem 0 0 calc(50% - 50vw);color:#fff;background:var(--navy);}
 [data-testid="stMain"]{overflow-x:hidden;}
 .hero .slides{position:absolute;inset:0;animation:kb 2.6s ease-out both;}
 .hero .slide{position:absolute;inset:0;background-size:cover;background-position:center;}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,32,44,.82) 0%,rgba(30,46,60,.5) 55%,rgba(30,46,60,.15) 100%),linear-gradient(0deg,rgba(20,32,44,.55) 0%,transparent 35%);}
-.hero .inner{position:relative;max-width:1180px;min-height:88vh;margin:0 auto;padding:28px 44px 120px;display:flex;flex-direction:column;}
-.hero .body{margin:auto 0;}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,25,35,.55) 0%,rgba(15,25,35,.1) 30%,rgba(15,25,35,.15) 60%,rgba(15,25,35,.55) 100%),linear-gradient(90deg,rgba(15,25,35,.45) 0%,transparent 60%);}
+.hero .inner{position:relative;max-width:1180px;min-height:82vh;margin:0 auto;padding:26px 40px 170px;display:flex;flex-direction:column;}
+.hero .body{margin:auto 0 0;}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
 .logo{font-weight:800;letter-spacing:.08em;font-size:1.05rem;color:#fff;}
 .logo span{color:#F2B59E;}
-.nav a{color:#fff;text-decoration:none;font-size:.92rem;margin-left:26px;opacity:.9;}
-.nav a:hover{opacity:1;text-decoration:underline;}
-.hero h1{font-size:clamp(2.4rem,5.4vw,4.4rem);line-height:1.08;font-weight:800;margin:0 0 18px;max-width:660px;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.25);}
-.hero p{font-size:1.1rem;max-width:540px;line-height:1.6;}
-.cta{display:inline-block;margin-top:26px;background:var(--accent);color:#fff!important;padding:15px 30px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 10px 24px rgba(183,95,65,.4);}
-.cta:hover{filter:brightness(1.08);}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:-80px 28px 0;position:relative;}
-.feat{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 14px 34px rgba(46,69,88,.12);}
-.feat .ic{width:42px;height:42px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:1.3rem;flex:none;}
-.feat b{display:block;color:var(--navy);margin-bottom:2px;font-size:1rem;}
-.feat span{color:var(--muted);font-size:.93rem;line-height:1.55;}
-@media(max-width:760px){.features{grid-template-columns:1fr;margin:16px 0 0}.nav a{margin:0 14px 0 0}.hero .inner{padding:24px}}
+.nav a{color:#fff;text-decoration:none;font-size:.92rem;margin-left:28px;opacity:.92;}
+.nav a:hover{opacity:1;}
+.nav a.navbtn{background:#fff;color:var(--ink)!important;padding:9px 20px;border-radius:999px;font-weight:700;opacity:1;}
+.hero h1{font-size:clamp(2.8rem,7vw,5.6rem);line-height:1.02;font-weight:800;letter-spacing:-.035em;margin:0 0 18px;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.25);}
+.hero p{font-size:1.12rem;max-width:560px;line-height:1.6;opacity:.95;}
+/* thanh tìm kiếm đè lên ảnh hero */
+.st-key-searchbar{position:relative;z-index:3;margin-top:-130px;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-radius:24px;padding:18px 22px 6px;box-shadow:0 24px 50px rgba(15,25,35,.18);gap:6px;}
+.st-key-searchbar [data-testid="stColumn"]+[data-testid="stColumn"]{border-left:1px solid #E7E9EE;padding-left:14px;}
+.st-key-searchbar [data-testid="stWidgetLabel"] p{font-size:.82rem;}
+.st-key-go,.st-key-go .stButton,.st-key-go button{width:100%!important;}
+.st-key-go button{padding:.7rem 1rem;font-size:1rem;}
+.st-key-style div[role="radiogroup"]{gap:8px;flex-wrap:wrap;}
+.st-key-style div[role="radiogroup"] > div{margin:0;}
+.st-key-style [data-testid="stRadioOption"]{border:1.5px solid #E1E4EA;border-radius:999px;padding:6px 16px;background:#fff;cursor:pointer;transition:.15s;}
+.st-key-style div:has(input:checked) > [data-testid="stRadioOption"]{background:#E6EEF8;border-color:#B9CCE4;}
+.st-key-style [data-testid="stRadioOption"] > div > div:first-child{display:none;}
+.st-key-style [data-testid="stWidgetLabel"]{display:none;}
+.st-key-style p{font-weight:600;color:var(--ink);}
+.sb-note{color:var(--soft);font-size:.86rem;margin:2px 0 10px;}
+.trust{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 0;margin:34px 0 0;color:var(--muted);font-size:.92rem;}
+.trust span{padding:0 26px;} .trust span+span{border-left:1px solid #D9DCE2;}
+/* cảm hứng */
+.big-head{text-align:center;margin:56px 0 34px;}
+.big-head h2{font-size:clamp(2.4rem,5.6vw,4.4rem);font-weight:800;letter-spacing:-.035em;color:var(--ink);margin:8px 0 0;padding:0;line-height:1.05;}
+.kicker{color:var(--sky);font-weight:700;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase;}
+.inspo{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:16px;align-items:center;}
+.inspo h3{font-size:2rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.1;margin:0 0 12px;padding:0;}
+.inspo p{color:var(--muted);line-height:1.6;margin:0 0 20px;}
+.dark-btn{display:inline-block;background:var(--ink);color:#fff!important;text-decoration:none;padding:12px 22px;border-radius:12px;font-weight:700;}
+.tile{display:flex;align-items:flex-end;height:300px;border-radius:18px;background-size:cover;background-position:center;position:relative;overflow:hidden;text-decoration:none;color:#fff!important;transition:transform .3s;}
+.tile:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent 55%);}
+.tile div{position:relative;padding:16px 18px;} .tile b{display:block;font-size:1.1rem;} .tile span{font-size:.82rem;opacity:.9;}
+.tile:hover{transform:translateY(-4px);}
+.tile-note{text-align:right;color:var(--soft);font-size:.8rem;margin-top:8px;}
+@media(max-width:900px){.inspo{grid-template-columns:1fr 1fr}.inspo-txt{grid-column:1/-1}.tile{height:220px}}
+@media(max-width:760px){.nav .links a:not(.navbtn){display:none}.hero .inner{padding:22px 22px 150px}.st-key-searchbar{margin-top:-110px}.st-key-searchbar [data-testid="stColumn"]+[data-testid="stColumn"]{border:none;padding-left:0}.trust{flex-direction:column;align-items:center}.trust span+span{border:none}}
 /* animation: khởi động, cuộn trang, nhảy tới mục */
 @keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 @keyframes kb{from{transform:scale(1.12);opacity:.3}to{transform:scale(1);opacity:1}}
 @keyframes flash{0%,40%{color:var(--accent)}100%{color:var(--navy)}}
 .hero .nav{animation:up .8s ease both;}
-.hero h1{animation:up .9s .2s ease both;} .hero p{animation:up .9s .35s ease both;} .cta{animation:up .9s .5s ease both;}
-.feat{animation:up .8s ease both;} .feat:nth-child(1){animation-delay:.7s} .feat:nth-child(2){animation-delay:.85s} .feat:nth-child(3){animation-delay:1s}
+.hero h1{animation:up .9s .2s ease both;} .hero p{animation:up .9s .35s ease both;} .st-key-searchbar{animation:up .9s .5s ease both;}
 @supports (animation-timeline:view()){
-.sec-head,.st-key-formcard,.plan,[class*="st-key-rk_"],.ticket,.bd,.att,.fixbox,.formula,.cm-card,.foot{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 70%;}
+.sec-head,.big-head,.tile,[class*="st-key-rk_"],.ticket,.bd,.att,.fixbox,.formula,.cm-card,.foot{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 70%;}
 }
 .sec-head{scroll-margin-top:24px;} .sec-head:target h2{animation:flash 1.6s ease;}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 /* sections */
-.sec-head{margin:70px 0 18px;}
-.sec-head .kicker{color:var(--accent);font-weight:700;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase;}
-.sec-head h2{color:var(--navy);font-size:2rem;font-weight:800;margin:6px 0 8px;padding:0;}
+.sec-head{margin:84px 0 22px;}
+.sec-head h2{color:var(--ink);font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:8px 0 10px;padding:0;}
 .sec-head p{color:var(--muted);max-width:720px;margin:0;}
 .stButton > button{border-radius:999px;}
 .stButton > button[kind="primary"]{padding:.7rem 1.6rem;font-weight:700;}
-/* form */
-.st-key-formcard{background:#fff;border-radius:24px;padding:26px 28px;box-shadow:0 12px 32px rgba(46,69,88,.08);}
-.st-key-style div[role="radiogroup"],.st-key-origin div[role="radiogroup"]{display:grid;gap:12px;}
-.st-key-style div[role="radiogroup"]{grid-template-columns:repeat(3,1fr);}
-.st-key-origin div[role="radiogroup"]{grid-template-columns:repeat(2,1fr);}
-.st-key-style div[role="radiogroup"] > div,.st-key-origin div[role="radiogroup"] > div{margin:0;cursor:pointer;border:1.5px solid #D8E1EE;border-radius:16px;padding:12px 14px;background:#FAFBFE;align-items:flex-start;transition:.15s;}
-.st-key-style div[role="radiogroup"] > div:has(input:checked),.st-key-origin div[role="radiogroup"] > div:has(input:checked){border-color:var(--accent);background:#FBEFEA;box-shadow:0 6px 16px rgba(183,95,65,.15);}
-.st-key-style [data-testid="stRadioOption"] p{font-weight:700;color:var(--navy);}
-@media(max-width:760px){.st-key-style div[role="radiogroup"]{grid-template-columns:1fr}}
-.plan{background:linear-gradient(160deg,#2E4558 0%,#3E5B75 100%);color:#fff;border-radius:24px;padding:26px 26px 22px;box-shadow:0 16px 36px rgba(46,69,88,.25);}
-.plan .k{font-size:.75rem;letter-spacing:.18em;font-weight:700;color:#F2B59E;}
-.plan .big{font-family:'JetBrains Mono',monospace;font-size:1.9rem;font-weight:700;margin:10px 0 2px;}
-.plan .sub{color:#C9D4E5;font-size:.88rem;margin-bottom:16px;}
-.plan .row{display:flex;justify-content:space-between;padding:10px 0;border-top:1px dashed rgba(255,255,255,.22);font-size:.95rem;}
-.plan .row span{color:#C9D4E5;} .plan .row b{color:#fff;}
-.st-key-go,.st-key-go .stButton,.st-key-go button{width:100%!important;}
-.st-key-go button{margin-top:14px;padding:.85rem 1rem;font-size:1.02rem;}
-/* bảng xếp hạng: mỗi dòng là 1 nút trong suốt phủ lên thẻ */
-.rgrid{display:grid;grid-template-columns:64px 1.8fr 1.1fr 1.2fr 1.2fr 1.1fr;align-items:center;gap:8px;padding:0 18px;}
-.rhead{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);font-weight:700;}
-.rrow{background:#fff;border-radius:16px;padding-top:14px;padding-bottom:14px;color:var(--navy);border:1.5px solid transparent;transition:.15s;}
-.rrow .rk{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--blue);}
-.rrow .city{font-weight:700;display:flex;align-items:center;gap:12px;}
-.rrow .thumb{width:58px;height:42px;border-radius:10px;object-fit:cover;flex:none;} .rrow .num{font-family:'JetBrains Mono',monospace;}
-.rrow .go{color:var(--accent);font-weight:700;font-size:.85rem;opacity:0;transition:.15s;}
-.rrow.sel{border-color:var(--accent);background:#FBEFEA;}
-.st-key-ranklist{gap:8px;}
-[class*="st-key-rk_"]{position:relative;gap:0;}
-[class*="st-key-rk_"]:hover .rrow{box-shadow:0 10px 24px rgba(46,69,88,.12);transform:translateY(-1px);}
-[class*="st-key-rk_"]:hover .rrow .go{opacity:1;}
+/* thẻ điểm đến: nút trong suốt phủ lên thẻ */
+.dcard{background:#fff;border-radius:20px;padding:14px;border:1.5px solid #ECEEF2;transition:.2s;color:var(--ink);}
+.dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin:2px 4px 12px;}
+.dhead>div{min-width:0;} .dhead b{display:block;font-size:1.15rem;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;} .dhead small{color:var(--soft);font-size:.82rem;}
+.dimg{height:170px;border-radius:14px;background-size:cover;background-position:center;position:relative;}
+.dimg span{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);color:var(--ink);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.8rem;border-radius:999px;padding:3px 10px;}
+.dmeta{display:flex;gap:18px;align-items:flex-end;margin:12px 4px 2px;}
+.dmeta small{display:block;color:var(--soft);font-size:.74rem;} .dmeta b{font-family:'JetBrains Mono',monospace;font-size:.95rem;}
+.dmeta .go{margin-left:auto;width:30px;height:30px;border-radius:50%;background:#EEF1F5;display:grid;place-items:center;font-weight:700;transition:.2s;}
+.dcard.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(183,95,65,.15);}
+[class*="st-key-rk_"]{position:relative;gap:0;margin-bottom:6px;}
+[class*="st-key-rk_"]:hover .dcard{box-shadow:0 16px 34px rgba(15,25,35,.12);transform:translateY(-3px);}
+[class*="st-key-rk_"]:hover .go{background:var(--ink);color:#fff;}
 [class*="st-key-pick_"]{position:absolute!important;inset:0;z-index:2;width:100%!important;height:100%!important;}
 [class*="st-key-pick_"] .stButton,[class*="st-key-pick_"] button{width:100%!important;height:100%!important;opacity:0;cursor:pointer;}
-[class*="st-key-rk_"]:has(button:focus-visible) .rrow{outline:3px solid var(--blue);}
-@media(max-width:760px){.rgrid{grid-template-columns:44px 1.6fr 1.2fr 1fr}.rgrid .hide-m{display:none}}
+[class*="st-key-rk_"]:has(button:focus-visible) .dcard{outline:3px solid var(--blue);}
+.st-key-area button[kind^="pills"]{padding:6px 18px;}
 .pos{color:var(--green);} .neg{color:var(--red);}
-.badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.82rem;font-weight:600;}
+.badge{display:inline-block;white-space:nowrap;padding:4px 12px;border-radius:999px;font-size:.82rem;font-weight:600;}
 .b-green{background:#E3F4EC;color:#1F7A52;} .b-fit{background:#E4EDF8;color:#33567F;} .b-yellow{background:#FBF0DA;color:#8A5E08;} .b-red{background:#FBE5E4;color:#B23B35;}
 .hint{color:var(--muted);font-size:.95rem;margin:6px 0 4px;}
 /* vé */
@@ -242,54 +247,59 @@ else:
 st.html(f"<style>{css}</style>")
 
 st.html(f"""
-<div class="hero"><div class="slides">{slides}</div><div class="shade"></div>
+<div class="hero" id="top"><div class="slides">{slides}</div><div class="shade"></div>
 <div class="inner">
 <div class="nav"><div class="logo">ĐI ĐÂU <span>VỪA TÚI</span></div>
-<div><a href="#lap-du-toan">Ước tính chuyến đi</a><a href="#xep-hang">Xếp hạng điểm đến</a><a href="#cach-tinh">Cách tính chi phí</a><a href="#cong-dong">Góc cộng đồng</a><a href="#ve-nhom">Về dự án</a></div></div>
+<div class="links"><a href="#xep-hang">Điểm đến</a><a href="#cach-tinh">Cách tính</a><a href="#cong-dong">Cộng đồng</a><a href="#ve-nhom">Về dự án</a><a class="navbtn" href="#lap-du-toan">Lên kế hoạch</a></div></div>
 <div class="body">
-<h1>Lên kèo vi vu – Không lo cháy túi.</h1>
+<h1>Lên kèo vi vu.<br>Không lo cháy túi.</h1>
 <p>Muốn đi chơi mà chưa biết đi đâu? Để tụi mình lo! Nhập ngân sách và số ngày nghỉ, Đi Đâu Vừa Túi sẽ gợi ý những tọa độ vi vu khắp Việt Nam mà ví tiền vẫn chill.</p>
-<a class="cta" href="#lap-du-toan">Khám phá ngay →</a>
 </div></div></div>
-<div class="features">
-<div class="feat"><div class="ic">💸</div><div><b>Có bao nhiêu, đi bấy nhiêu</b><span>Nhập ngân sách, tụi mình xếp hạng điểm đến hợp ví.</span></div></div>
-<div class="feat"><div class="ic">⚖️</div><div><b>Cân ví trước khi xách balo</b><span>Biết trước tốn bao nhiêu, dư hay thiếu bao nhiêu.</span></div></div>
-<div class="feat"><div class="ic">🛠️</div><div><b>Chỉnh nhẹ, chuyến đi vẫn vui</b><span>Thiếu tiền? Tụi mình gợi ý cách chỉnh cho vừa túi.</span></div></div>
-</div>
 """)
 
-# ---------- Section 2: Thiết lập chuyến đi ----------
-section("lap-du-toan", "Bước 1", "1. Cho tụi mình biết túi tiền của bạn",
-        "Nhập ngân sách cho cả nhóm, phần còn lại để tụi mình lo.")
-form_col, plan_col = st.columns([1.7, 1], gap="large")
-with form_col, st.container(key="formcard"):
-    c1, c2 = st.columns([1.4, 1])
-    budget = c1.number_input("💰 Ngân sách tối đa cho cả nhóm (VNĐ)", min_value=0, step=500_000, value=None,
+# ---------- Section 2: Thiết lập chuyến đi (thanh tìm kiếm đè lên hero) ----------
+st.html('<div id="lap-du-toan"></div>')
+with st.container(key="searchbar"):
+    c1, c2, c3, c4, c5 = st.columns([1.7, 0.9, 1.1, 0.9, 1.3], vertical_alignment="bottom")
+    budget = c1.number_input("💰 Ngân sách cả nhóm (VNĐ)", min_value=0, step=500_000, value=None,
                              placeholder="Ví dụ: 5.000.000", key="budget")
     people = c2.number_input("👥 Số người", min_value=1, max_value=30, value=1, step=1, key="people")
-    origin = st.radio("📍 Điểm xuất phát", ["Hà Nội", "TP.HCM"], horizontal=True, key="origin")
-    days = st.slider("📅 Số ngày", 1, 14, key="days")
-    style = st.radio("🎒 Phong cách chi tiêu", list(STYLES), key="style", captions=list(STYLE_DESC.values()))
-with plan_col:
-    st.html(f"""<div class="plan"><div class="k">KẾ HOẠCH CỦA BẠN</div>
-<div class="big">{money(budget) + ' VNĐ' if budget else 'Chưa nhập'}</div>
-<div class="sub">{'≈ ' + money(budget / people / days) + ' VNĐ/người/ngày' if budget else 'Nhập ngân sách ở bên trái nhé'}</div>
-<div class="row"><span>Xuất phát</span><b>{origin}</b></div>
-<div class="row"><span>Thời gian</span><b>{trip_len(days)}</b></div>
-<div class="row"><span>Số người</span><b>{people} người</b></div>
-<div class="row"><span>Phong cách</span><b>{style} (×{STYLES[style]})</b></div>
-</div>""")
-    if st.button("Tìm điểm đến vừa túi →", type="primary", key="go"):
+    origin = c3.selectbox("📍 Xuất phát", ["Hà Nội", "TP.HCM"], key="origin")
+    days = c4.number_input("📅 Số ngày", min_value=1, max_value=14, step=1, key="days")
+    if c5.button("Tìm điểm đến →", type="primary", key="go"):
         ss.searched = True
         ss.show_fix = False
+    style = st.radio("🎒 Phong cách chi tiêu", list(STYLES), key="style", horizontal=True)
+    st.html(f'<p class="sb-note">{STYLE_DESC[style]}'
+            f'{" · ≈ " + money(budget / people / days) + " VNĐ/người/ngày" if budget else ""}</p>')
 
 if ss.searched and not budget:
     st.warning("Bạn chưa nhập ngân sách kìa, cho tụi mình một con số nhé!")
 
+st.html("""<div class="trust">
+<span>💸 Có bao nhiêu, đi bấy nhiêu</span><span>⚖️ Cân ví trước khi xách balo</span><span>🛠️ Thiếu tiền? Tụi mình chỉnh giúp</span>
+</div>""")
+
+AREA = {"Miền Bắc": {"Tây Bắc", "Đông Bắc Bộ", "Đồng bằng sông Hồng"}, "Miền Trung": {"Trung Bộ", "Tây Nguyên"},
+        "Miền Nam": {"Nam Bộ"}}
+
+# ---------- Cảm hứng: điểm rẻ nhất mỗi miền với kế hoạch mặc định ----------
+base = rank(df, 0, "Hà Nội", 3, 1, "Vừa phải")
+base = pd.concat([base[base["region"].isin(r)].head(1) for r in AREA.values()])
+img = dict(zip(df["city"], df["image"]))
+tiles = "".join(f'<a class="tile" href="#lap-du-toan" style="background-image:url(\'{img[r.city]}\')">'
+                f'<div><b>{r.city}</b><span>Từ {money(r.total)} VNĐ/người</span></div></a>'
+                for r in base.itertuples())
+st.html(f"""<div class="big-head"><div class="kicker">Du lịch kiểu sinh viên</div><h2>Đi xa hơn. Lo ít hơn.</h2></div>
+<div class="inspo"><div class="inspo-txt"><h3>Không chỉ là<br>một bảng giá</h3>
+<p>Tụi mình cộng sẵn vé xe, phòng nghỉ, ăn uống và vui chơi, để bạn biết ngay chuyến đi có vừa túi không.</p>
+<a class="dark-btn" href="#lap-du-toan">Lên kế hoạch →</a></div>{tiles}</div>
+<p class="tile-note">Giá tham khảo cho 1 người, 3N2Đ, xuất phát từ Hà Nội, phong cách Vừa phải.</p>""")
+
 # ---------- Section 3: Bảng xếp hạng ----------
 ready = ss.searched and budget
 section("xep-hang", "Bước 2",
-        f"2. Với {money(budget)} VNĐ, bạn đi đâu được?" if ready else "Khám phá những điểm đến vừa túi tiền",
+        f"Với {money(budget)} VNĐ, bạn đi đâu được?" if ready else "Khám phá những điểm đến vừa túi tiền",
         "Khám phá chi phí tại các điểm đến khác nhau, từ lựa chọn tiết kiệm nhất đến những nơi cần ngân sách "
         "nhiều hơn, dựa trên kế hoạch của bạn.")
 
@@ -300,29 +310,31 @@ def pick(c):
 
 
 if not ready:
-    st.html('<p class="hint">👆 Nhập ngân sách rồi bấm <b>Tìm điểm đến vừa túi</b> để xem bảng xếp hạng.</p>')
+    st.html('<p class="hint">👆 Nhập ngân sách ở thanh phía trên rồi bấm <b>Tìm điểm đến</b> để xem bảng xếp hạng.</p>')
 else:
     ranked = rank(df, budget, origin, days, people, style)
+    ranked.index += 1  # hạng tính trên cả 17 điểm, giữ nguyên khi lọc vùng
     if ranked["total"].min() > budget:
         st.warning("Hình như ngân sách đang hơi khó chiều một chút! Bấm Sửa giúp tui để tụi mình tìm cách "
                    "điều chỉnh chuyến đi cho hợp ví hơn nha.")
+    area = st.pills("Vùng miền", ["Tất cả", *AREA], default="Tất cả", key="area", label_visibility="collapsed")
+    shown = ranked if area in (None, "Tất cả") else ranked[ranked["region"].isin(AREA[area])]
     st.html('<p class="hint">👇 Bấm vào một điểm đến để xem <b>Phiếu chuyến đi</b>, chi tiết chi phí và chỗ vui chơi.</p>')
-    img = dict(zip(df["city"], df["image"]))
-    st.html('<div class="rgrid rhead"><div>Hạng</div><div>Điểm đến</div><div class="hide-m">Vùng miền</div>'
-            '<div class="hide-m">Tổng chi phí (VNĐ)</div><div>Còn dư/thiếu</div><div>Đánh giá</div></div>')
-    with st.container(key="ranklist"):
-        for i, r in (ranked if ss.show_all else ranked.head(5)).iterrows():
-            icon, label = VERDICT[r["verdict"]]
-            sign, cls = ("+", "pos") if r["diff"] >= 0 else ("−", "neg")
-            with st.container(key=f"rk_{i}"):
-                st.html(f'<div class="rgrid rrow {"sel" if r["city"] == ss.city else ""}">'
-                        f'<div class="rk">#{i + 1}</div><div class="city"><img class="thumb" src="{img[r["city"]]}" alt="" loading="lazy">'
-                        f'<span>{r["city"]} <span class="go">Xem chi tiết →</span></span></div>'
-                        f'<div class="hide-m">{r["region"]}</div><div class="num hide-m">{money(r["total"])}</div>'
-                        f'<div class="num {cls}">{sign}{money(abs(r["diff"]))}</div>'
-                        f'<div><span class="badge b-{r["verdict"]}">{icon} {label}</span></div></div>')
-                st.button(f"Xem chi tiết {r['city']}", key=f"pick_{i}", on_click=pick, args=(r["city"],))
-    st.button("Thu gọn, chỉ xem top 5" if ss.show_all else f"Xem tất cả {len(ranked)} điểm", key="toggle_all",
+    shown = shown if ss.show_all else shown.head(6)
+    cols = st.columns(3, gap="medium")
+    for n, (i, r) in enumerate(shown.iterrows()):
+        icon, label = VERDICT[r["verdict"]]
+        sign, cls = ("+", "pos") if r["diff"] >= 0 else ("−", "neg")
+        with cols[n % 3], st.container(key=f"rk_{i}"):
+            st.html(f'<div class="dcard {"sel" if r["city"] == ss.city else ""}">'
+                    f'<div class="dhead"><div><b>{r["city"]}</b><small>{r["region"]}</small></div>'
+                    f'<span class="badge b-{r["verdict"]}">{icon} {label}</span></div>'
+                    f'<div class="dimg" style="background-image:url(\'{img[r["city"]]}\')"><span>#{i}</span></div>'
+                    f'<div class="dmeta"><div><small>Tổng chi phí</small><b>{money(r["total"])}</b></div>'
+                    f'<div><small>Còn dư/thiếu</small><b class="{cls}">{sign}{money(abs(r["diff"]))}</b></div>'
+                    f'<span class="go">→</span></div></div>')
+            st.button(f"Xem chi tiết {r['city']}", key=f"pick_{i}", on_click=pick, args=(r["city"],))
+    st.button("Thu gọn, chỉ xem top 6" if ss.show_all else "Xem tất cả điểm đến", key="toggle_all",
               on_click=lambda: ss.update(show_all=not ss.show_all))
 
     # ---------- Section 4: Phiếu chuyến đi ----------
