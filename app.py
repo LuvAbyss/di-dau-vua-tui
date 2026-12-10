@@ -102,10 +102,31 @@ a{color:var(--accent);}
 @keyframes flash{0%,40%{color:var(--accent)}100%{color:var(--navy)}}
 .hero .nav{animation:up .8s ease both;}
 .hero h1{animation:up .9s .2s ease both;} .hero p{animation:up .9s .35s ease both;} .st-key-searchbar{animation:up .9s .5s ease both;}
-@supports (animation-timeline:view()){
-.sec-head,.big-head,.tile,[class*="st-key-rk_"],.ticket,.bd,.att,.fixbox,.formula,.cm-card,.foot{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 70%;}
+/* hiện dần khi cuộn (JS gắn class .rv/.in) */
+.js-rv .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);}
+.js-rv .rv.in{opacity:1;transform:none;}
+/* nhấc lên khi hover */
+.att,.cm-card,.formula>div,.ticket,.dark-btn,.stButton>button{transition:transform .25s ease,box-shadow .25s ease;}
+.att:hover,.cm-card:hover,.formula>div:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(15,25,35,.13);}
+.ticket:hover{transform:translateY(-3px);box-shadow:0 22px 44px rgba(46,69,88,.18);}
+.dark-btn:hover,.stButton>button:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(15,25,35,.15);}
+.tile:hover{box-shadow:0 20px 40px rgba(15,25,35,.25);}
+/* nền xen kẽ giữa các mục, mép chéo/cong tràn hết bề ngang */
+.st-key-band_rank,.st-key-band_calc,.st-key-band_cm{position:relative;isolation:isolate;}
+.st-key-band_rank:before,.st-key-band_calc:before,.st-key-band_cm:before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;}
+.st-key-band_rank{margin-top:70px;padding:40px 0 110px;}
+.st-key-band_rank:before{background:linear-gradient(180deg,#DCE7F3,#EAF0F8);clip-path:polygon(0 80px,100% 0,100% calc(100% - 80px),0 100%);}
+.st-key-band_rank .sec-head{margin-top:60px;}
+.st-key-band_calc{margin-top:70px;padding:30px 0 150px;}
+.st-key-band_calc:before{background:linear-gradient(160deg,#22384A,#2E4558 60%,#3A5A74);border-radius:50% 50% 0 0/90px 90px 0 0;}
+.st-key-band_calc .sec-head h2{color:#fff;} .st-key-band_calc .sec-head p{color:#C9D4E5;} .st-key-band_calc .kicker{color:#F2B59E;}
+.st-key-band_calc [data-testid="stExpander"] details{background:#fff;border:none;border-radius:18px;}
+.st-key-band_cm{margin-top:-90px;padding:10px 0 120px;}
+.st-key-band_cm:before{background:#F4ECE2;border-radius:50% 50% 0 0/90px 90px 0 0;}
+.st-key-band_cm [data-testid="stForm"]{background:#fff;border:none;border-radius:20px;box-shadow:0 10px 30px rgba(120,80,40,.08);}
+.st-key-band_cm .kicker{color:var(--accent);}
 }
-.sec-head{scroll-margin-top:24px;} .sec-head:target h2{animation:flash 1.6s ease;}
+.sec-head{scroll-margin-top:40px;} .sec-head:target h2{animation:flash 1.6s ease;}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 /* sections */
 .sec-head{margin:84px 0 22px;}
@@ -175,14 +196,16 @@ a{color:var(--accent);}
 .bd tr.tot td{background:var(--bg);font-weight:800;}
 .src{color:var(--soft);font-size:.82rem;margin-top:8px;word-break:break-word;}
 .atts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
-.att{background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(46,69,88,.08);}
+.att{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(46,69,88,.08);display:flex;}
+.att .aimg{width:150px;flex:none;background:#DDE5F0 center/cover;}
+.att .abody{padding:16px 18px;flex:1;min-width:0;}
 .att .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;}
 .att b{color:var(--navy);font-size:1.02rem;}
 .att .price{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--accent);white-space:nowrap;}
 .att .cat{display:inline-block;background:var(--bg);color:var(--navy);border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:600;margin:6px 0;}
 .att p{color:var(--muted);font-size:.86rem;margin:4px 0 10px;line-height:1.5;}
 .att a{font-weight:600;font-size:.88rem;margin-right:16px;text-decoration:none;}
-@media(max-width:760px){.atts{grid-template-columns:1fr}}
+@media(max-width:760px){.atts{grid-template-columns:1fr}.att{flex-direction:column}.att .aimg{width:auto;height:160px}}
 /* cách tính */
 .formula{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
 .formula div{background:var(--bg);border-radius:16px;padding:16px 20px;color:var(--navy);}
@@ -192,7 +215,7 @@ a{color:var(--accent);}
 .note{color:var(--muted);font-size:.9rem;margin-top:14px;}
 .cm-card{background:#fff;border-radius:16px;padding:16px 20px;box-shadow:0 6px 18px rgba(46,69,88,.06);margin-bottom:12px;}
 /* footer */
-.foot{margin:80px -1rem 0;background:var(--navy);color:#DDE5F0;padding:48px 44px 30px;border-radius:28px 28px 0 0;}
+.foot{position:relative;z-index:1;width:100vw;margin:-90px 0 0 calc(50% - 50vw);background:var(--navy);color:#DDE5F0;padding:80px max(44px,calc(50vw - 560px)) 30px;border-radius:50% 50% 0 0/70px 70px 0 0;}
 .foot .logo{margin-bottom:12px;}
 .foot .slogan{font-size:1.6rem;font-weight:800;color:#fff;margin:4px 0 18px;}
 .foot p{max-width:720px;line-height:1.6;font-size:.95rem;}
@@ -209,6 +232,11 @@ ss.setdefault("style", "Vừa phải")
 ss.setdefault("days", 3)
 ss.setdefault("city", None)
 ss.setdefault("show_all", False)
+
+
+def cnt(x):
+    """Số có hiệu ứng đếm chạy khi cuộn tới (JS ở cuối trang)."""
+    return f'<span data-count="{round(x)}">{money(x)}</span>'
 
 
 def section(anchor, kicker, title, desc=""):
@@ -269,6 +297,7 @@ with st.container(key="searchbar"):
     if c5.button("Tìm điểm đến →", type="primary", key="go"):
         ss.searched = True
         ss.show_fix = False
+        ss.scroll_to = "xep-hang"
     style = st.radio("🎒 Phong cách chi tiêu", list(STYLES), key="style", horizontal=True)
     st.html(f'<p class="sb-note">{STYLE_DESC[style]}'
             f'{" · ≈ " + money(budget / people / days) + " VNĐ/người/ngày" if budget else ""}</p>')
@@ -288,7 +317,7 @@ base = rank(df, 0, "Hà Nội", 3, 1, "Vừa phải")
 base = pd.concat([base[base["region"].isin(r)].head(1) for r in AREA.values()])
 img = dict(zip(df["city"], df["image"]))
 tiles = "".join(f'<a class="tile" href="#lap-du-toan" style="background-image:url(\'{img[r.city]}\')">'
-                f'<div><b>{r.city}</b><span>Từ {money(r.total)} VNĐ/người</span></div></a>'
+                f'<div><b>{r.city}</b><span>Từ {cnt(r.total)} VNĐ/người</span></div></a>'
                 for r in base.itertuples())
 st.html(f"""<div class="big-head"><div class="kicker">Du lịch kiểu sinh viên</div><h2>Đi xa hơn. Lo ít hơn.</h2></div>
 <div class="inspo"><div class="inspo-txt"><h3>Không chỉ là<br>một bảng giá</h3>
@@ -298,230 +327,280 @@ st.html(f"""<div class="big-head"><div class="kicker">Du lịch kiểu sinh viê
 
 # ---------- Section 3: Bảng xếp hạng ----------
 ready = ss.searched and budget
-section("xep-hang", "Bước 2",
-        f"Với {money(budget)} VNĐ, bạn đi đâu được?" if ready else "Khám phá những điểm đến vừa túi tiền",
-        "Khám phá chi phí tại các điểm đến khác nhau, từ lựa chọn tiết kiệm nhất đến những nơi cần ngân sách "
-        "nhiều hơn, dựa trên kế hoạch của bạn.")
 
 
 def pick(c):
     ss.city = c
+    ss.scroll_to = "ve"
     ss.show_fix = False
 
 
-if not ready:
-    st.html('<p class="hint">👆 Nhập ngân sách ở thanh phía trên rồi bấm <b>Tìm điểm đến</b> để xem bảng xếp hạng.</p>')
-else:
-    ranked = rank(df, budget, origin, days, people, style)
-    ranked.index += 1  # hạng tính trên cả 17 điểm, giữ nguyên khi lọc vùng
-    if ranked["total"].min() > budget:
-        st.warning("Hình như ngân sách đang hơi khó chiều một chút! Bấm Sửa giúp tui để tụi mình tìm cách "
-                   "điều chỉnh chuyến đi cho hợp ví hơn nha.")
-    area = st.pills("Vùng miền", ["Tất cả", *AREA], default="Tất cả", key="area", label_visibility="collapsed")
-    shown = ranked if area in (None, "Tất cả") else ranked[ranked["region"].isin(AREA[area])]
-    st.html('<p class="hint">👇 Bấm vào một điểm đến để xem <b>Phiếu chuyến đi</b>, chi tiết chi phí và chỗ vui chơi.</p>')
-    shown = shown if ss.show_all else shown.head(6)
-    cols = st.columns(3, gap="medium")
-    for n, (i, r) in enumerate(shown.iterrows()):
-        icon, label = VERDICT[r["verdict"]]
-        sign, cls = ("+", "pos") if r["diff"] >= 0 else ("−", "neg")
-        with cols[n % 3], st.container(key=f"rk_{i}"):
-            st.html(f'<div class="dcard {"sel" if r["city"] == ss.city else ""}">'
-                    f'<div class="dhead"><div><b>{r["city"]}</b><small>{r["region"]}</small></div>'
-                    f'<span class="badge b-{r["verdict"]}">{icon} {label}</span></div>'
-                    f'<div class="dimg" style="background-image:url(\'{img[r["city"]]}\')"><span>#{i}</span></div>'
-                    f'<div class="dmeta"><div><small>Tổng chi phí</small><b>{money(r["total"])}</b></div>'
-                    f'<div><small>Còn dư/thiếu</small><b class="{cls}">{sign}{money(abs(r["diff"]))}</b></div>'
-                    f'<span class="go">→</span></div></div>')
-            st.button(f"Xem chi tiết {r['city']}", key=f"pick_{i}", on_click=pick, args=(r["city"],))
-    st.button("Thu gọn, chỉ xem top 6" if ss.show_all else "Xem tất cả điểm đến", key="toggle_all",
-              on_click=lambda: ss.update(show_all=not ss.show_all))
+with st.container(key="band_rank"):
+    section("xep-hang", "Bước 2",
+            f"Với {money(budget)} VNĐ, bạn đi đâu được?" if ready else "Khám phá những điểm đến vừa túi tiền",
+            "Khám phá chi phí tại các điểm đến khác nhau, từ lựa chọn tiết kiệm nhất đến những nơi cần ngân sách "
+            "nhiều hơn, dựa trên kế hoạch của bạn.")
+    if not ready:
+        st.html('<p class="hint">👆 Nhập ngân sách ở thanh phía trên rồi bấm <b>Tìm điểm đến</b> để xem bảng xếp hạng.</p>')
+    else:
+        ranked = rank(df, budget, origin, days, people, style)
+        ranked.index += 1  # hạng tính trên cả 17 điểm, giữ nguyên khi lọc vùng
+        if ranked["total"].min() > budget:
+            st.warning("Hình như ngân sách đang hơi khó chiều một chút! Bấm Sửa giúp tui để tụi mình tìm cách "
+                       "điều chỉnh chuyến đi cho hợp ví hơn nha.")
+        area = st.pills("Vùng miền", ["Tất cả", *AREA], default="Tất cả", key="area", label_visibility="collapsed")
+        shown = ranked if area in (None, "Tất cả") else ranked[ranked["region"].isin(AREA[area])]
+        st.html('<p class="hint">👇 Bấm vào một điểm đến để xem <b>Phiếu chuyến đi</b>, chi tiết chi phí và chỗ vui chơi.</p>')
+        shown = shown if ss.show_all else shown.head(6)
+        cols = st.columns(3, gap="medium")
+        for n, (i, r) in enumerate(shown.iterrows()):
+            icon, label = VERDICT[r["verdict"]]
+            sign, cls = ("+", "pos") if r["diff"] >= 0 else ("−", "neg")
+            with cols[n % 3], st.container(key=f"rk_{i}"):
+                st.html(f'<div class="dcard {"sel" if r["city"] == ss.city else ""}">'
+                        f'<div class="dhead"><div><b>{r["city"]}</b><small>{r["region"]}</small></div>'
+                        f'<span class="badge b-{r["verdict"]}">{icon} {label}</span></div>'
+                        f'<div class="dimg" style="background-image:url(\'{img[r["city"]]}\')"><span>#{i}</span></div>'
+                        f'<div class="dmeta"><div><small>Tổng chi phí</small><b>{cnt(r["total"])}</b></div>'
+                        f'<div><small>Còn dư/thiếu</small><b class="{cls}">{sign}{cnt(abs(r["diff"]))}</b></div>'
+                        f'<span class="go">→</span></div></div>')
+                st.button(f"Xem chi tiết {r['city']}", key=f"pick_{i}", on_click=pick, args=(r["city"],))
+        st.button("Thu gọn, chỉ xem top 6" if ss.show_all else "Xem tất cả điểm đến", key="toggle_all",
+                  on_click=lambda: ss.update(show_all=not ss.show_all))
 
-    # ---------- Section 4: Phiếu chuyến đi ----------
-    city = ss.city
-    if city:
-        row = df[df["city"] == city].iloc[0]
-        parts = cost_parts(row, origin, days, people, style)
-        total = sum(parts.values())
-        diff = budget - total
-        v = verdict(diff, budget)
-        sign, cls = ("+", "pos") if diff >= 0 else ("−", "neg")
-        mode = row[MODE_COL[origin]]
+# ---------- Section 4: Phiếu chuyến đi ----------
+city = ss.city if ready else None
+if city:
+    row = df[df["city"] == city].iloc[0]
+    parts = cost_parts(row, origin, days, people, style)
+    total = sum(parts.values())
+    diff = budget - total
+    v = verdict(diff, budget)
+    sign, cls = ("+", "pos") if diff >= 0 else ("−", "neg")
+    mode = row[MODE_COL[origin]]
 
-        section("ve", "Bước 3", "Phiếu chuyến đi của bạn")
-        st.html(f"""
+    section("ve", "Bước 3", "Phiếu chuyến đi của bạn")
+    st.html(f"""
 <div class="ticket"><div class="t-photo" style="background-image:url('{row["image"]}')"></div><div class="t-main">
 <div class="t-top">PHIẾU CHUYẾN ĐI</div>
 <div class="t-route"><div><small>TỪ</small><b>{origin.upper()}</b></div><div class="plane"><span>✈</span></div><div><small>ĐẾN</small><b>{city.upper()}</b></div></div>
 <div class="t-info">{trip_len(days)} | {people} người | Phong cách {style}</div>
 <div class="t-mode">🚍 Di chuyển: {mode} (khứ hồi)</div>
 <div class="t-grid">
-<div><small>Tổng chi phí cả chuyến</small><b>{money(total)} VNĐ</b><em>cho {people} người, {trip_len(days)}</em></div>
-<div><small>Chia mỗi người</small><b>{money(total / people)} VNĐ</b><em>cho cả chuyến</em></div>
-<div><small>Ngân sách cả nhóm</small><b>{money(budget)} VNĐ</b><em>≈ {money(budget / people)} VNĐ/người</em></div>
-<div><small>Còn dư/thiếu</small><b class="{cls}">{sign}{money(abs(diff))} VNĐ</b><em>≈ {sign}{money(abs(diff) / people)} VNĐ/người</em></div>
+<div><small>Tổng chi phí cả chuyến</small><b>{cnt(total)} VNĐ</b><em>cho {people} người, {trip_len(days)}</em></div>
+<div><small>Chia mỗi người</small><b>{cnt(total / people)} VNĐ</b><em>cho cả chuyến</em></div>
+<div><small>Ngân sách cả nhóm</small><b>{cnt(budget)} VNĐ</b><em>≈ {money(budget / people)} VNĐ/người</em></div>
+<div><small>Còn dư/thiếu</small><b class="{cls}">{sign}{cnt(abs(diff))} VNĐ</b><em>≈ {sign}{money(abs(diff) / people)} VNĐ/người</em></div>
 </div>
 <div class="t-foot">Đi Đâu Vừa Túi – Lên kèo vi vu, không lo cháy túi!</div>
 </div>
 <div class="t-stub"><div></div><div class="barcode"></div></div></div>
 """)
 
-        up = upgrade(row, budget, origin, days, people, style)
-        spare = f"Cả nhóm còn dư {money(diff)} VNĐ (≈ {money(diff / people)} VNĐ/người)"
-        extra = f", đủ để nâng lên mức {up} nếu muốn." if up else ", đủ để dự phòng chi phí phát sinh."
-        msg = {
-            "green": f"Chuyến này nằm gọn trong tầm tay! {spare}{extra}",
-            "fit": f"Vừa túi! {spare}{extra}",
-            "yellow": f"Sát túi! {spare}, hãy canh kỹ khoản ăn uống và mua sắm nhé.",
-            "red": f"Ví đang khóc rồi 🥲 Cả nhóm thiếu {money(-diff)} VNĐ (≈ {money(-diff / people)} VNĐ/người). "
-                   "Thử bấm Sửa giúp tui để tụi mình tìm cách cứu nhé.",
-        }[v]
-        st.html(f'<div class="status s-{v}">{VERDICT[v][0]} {msg}</div>')
+    up = upgrade(row, budget, origin, days, people, style)
+    spare = f"Cả nhóm còn dư {money(diff)} VNĐ (≈ {money(diff / people)} VNĐ/người)"
+    extra = f", đủ để nâng lên mức {up} nếu muốn." if up else ", đủ để dự phòng chi phí phát sinh."
+    msg = {
+        "green": f"Chuyến này nằm gọn trong tầm tay! {spare}{extra}",
+        "fit": f"Vừa túi! {spare}{extra}",
+        "yellow": f"Sát túi! {spare}, hãy canh kỹ khoản ăn uống và mua sắm nhé.",
+        "red": f"Ví đang khóc rồi 🥲 Cả nhóm thiếu {money(-diff)} VNĐ (≈ {money(-diff / people)} VNĐ/người). "
+               "Thử bấm Sửa giúp tui để tụi mình tìm cách cứu nhé.",
+    }[v]
+    st.html(f'<div class="status s-{v}">{VERDICT[v][0]} {msg}</div>')
 
-        # ---------- Section 5: Sửa giúp tui ----------
-        if diff < 0:
-            if st.button("🛠️ Sửa giúp tui", type="primary"):
-                ss.show_fix = True
-            if ss.show_fix:
-                fix = suggest_fix(df, city, budget, origin, days, people, style)
-                tip = fix[0] if fix else ("Tụi mình đã thử hết rồi mà vẫn chưa đủ 😅 Bạn thử tăng ngân sách "
-                                          "một chút hoặc giảm số người nhé.")
-                st.html(f"""<div class="fixbox"><h4>Thiếu {money(-diff)} VNĐ? Để tụi mình thử giúp.</h4>
+    # ---------- Section 5: Sửa giúp tui ----------
+    if diff < 0:
+        if st.button("🛠️ Sửa giúp tui", type="primary"):
+            ss.show_fix = True
+        if ss.show_fix:
+            fix = suggest_fix(df, city, budget, origin, days, people, style)
+            tip = fix[0] if fix else ("Tụi mình đã thử hết rồi mà vẫn chưa đủ 😅 Bạn thử tăng ngân sách "
+                                      "một chút hoặc giảm số người nhé.")
+            st.html(f"""<div class="fixbox"><h4>Thiếu {money(-diff)} VNĐ? Để tụi mình thử giúp.</h4>
 <p style="margin:0">Tụi mình thử lần lượt vài cách điều chỉnh nhỏ và chọn cách đầu tiên đủ để vừa túi:</p>
 <ol><li>Giảm phong cách chi tiêu xuống một bậc</li><li>Bớt 1 ngày</li><li>Chuyển sang điểm đến rẻ nhất trong bảng xếp hạng</li></ol>
 <div class="tip">💡 {tip}</div></div>""")
 
-                def apply_fix(changes):
-                    ss.update(changes)
-                    ss.show_fix = False
+            def apply_fix(changes):
+                ss.update(changes)
+                ss.show_fix = False
 
-                b1, b2, _ = st.columns([1, 1, 2])
-                if fix:
-                    b1.button("Áp dụng gợi ý này", type="primary", on_click=apply_fix, args=(fix[1],))
-                b2.button("Giữ nguyên kế hoạch", on_click=lambda: ss.update(show_fix=False))
+            b1, b2, _ = st.columns([1, 1, 2])
+            if fix:
+                b1.button("Áp dụng gợi ý này", type="primary", on_click=apply_fix, args=(fix[1],))
+            b2.button("Giữ nguyên kế hoạch", on_click=lambda: ss.update(show_fix=False))
 
-        # ---------- Chi tiết từng khoản + biểu đồ ----------
-        k = STYLES[style]
-        nights, rooms = max(days - 1, 0), math.ceil(people / 2)
-        lines = [
-            ("🚍 Di chuyển", f"{mode} · khứ hồi · giá vé thật, không nhân hệ số",
-             f"{money(row[ORIGIN_COL[origin]])} × {people} người", parts["Di chuyển"]),
-            ("🏨 Lưu trú", f"{nights} đêm · {rooms} phòng",
-             f"{money(row['lodging_per_night'])} × {nights} đêm × {rooms} phòng × {k}", parts["Lưu trú"]),
-            ("🍜 Ăn uống", f"{days} ngày",
-             f"{money(row['food_per_day'])} × {days} ngày × {people} người × {k}", parts["Ăn uống"]),
-            ("🎡 Vui chơi", f"{days} ngày · mức ước tính trung bình",
-             f"{money(row['activity_per_day'])} × {days} ngày × {people} người × {k}", parts["Vui chơi"]),
-        ]
-        body = "".join(f"<tr><td><b>{a}</b><small>{b}</small></td><td>{c}</td><td class='n'>{money(v)}</td></tr>"
-                       for a, b, c, v in lines)
-        pie_col, table_col = st.columns([1, 1.7], gap="large")
-        with pie_col:
-            fig = go.Figure(go.Pie(labels=list(parts), values=list(parts.values()), hole=.62,
-                                   marker=dict(colors=DONUT_COLORS, line=dict(color="#fff", width=3)),
-                                   sort=False, textinfo="percent",
-                                   hovertemplate="%{label}: %{value:,.0f} VNĐ<extra></extra>"))
-            fig.update_layout(height=340, margin=dict(t=30, b=10, l=10, r=10), paper_bgcolor="rgba(0,0,0,0)",
-                              font=dict(family="Be Vietnam Pro", color="#2E4558"),
-                              title=dict(text="Phân bổ chi phí", x=.5, font=dict(size=15)),
-                              legend=dict(orientation="h", y=-.08, x=.5, xanchor="center"),
-                              separators=",.",
-                              annotations=[dict(text=f"<b>{money(total)}</b><br>VNĐ", showarrow=False,
-                                                font=dict(size=14, family="JetBrains Mono"))])
-            st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
-        with table_col:
-            st.html(f"""<table class="bd"><tr><th>Khoản chi</th><th>Cách tính (hệ số {style} = {k})</th><th style="text-align:right">VNĐ</th></tr>
+    # ---------- Chi tiết từng khoản + biểu đồ ----------
+    k = STYLES[style]
+    nights, rooms = max(days - 1, 0), math.ceil(people / 2)
+    lines = [
+        ("🚍 Di chuyển", f"{mode} · khứ hồi · giá vé thật, không nhân hệ số",
+         f"{money(row[ORIGIN_COL[origin]])} × {people} người", parts["Di chuyển"]),
+        ("🏨 Lưu trú", f"{nights} đêm · {rooms} phòng",
+         f"{money(row['lodging_per_night'])} × {nights} đêm × {rooms} phòng × {k}", parts["Lưu trú"]),
+        ("🍜 Ăn uống", f"{days} ngày",
+         f"{money(row['food_per_day'])} × {days} ngày × {people} người × {k}", parts["Ăn uống"]),
+        ("🎡 Vui chơi", f"{days} ngày · mức ước tính trung bình",
+         f"{money(row['activity_per_day'])} × {days} ngày × {people} người × {k}", parts["Vui chơi"]),
+    ]
+    body = "".join(f"<tr><td><b>{a}</b><small>{b}</small></td><td>{c}</td><td class='n'>{money(v)}</td></tr>"
+                   for a, b, c, v in lines)
+    pie_col, table_col = st.columns([1, 1.7], gap="large")
+    with pie_col:
+        fig = go.Figure(go.Pie(labels=list(parts), values=list(parts.values()), hole=.62,
+                               marker=dict(colors=DONUT_COLORS, line=dict(color="#fff", width=3)),
+                               sort=False, textinfo="percent",
+                               hovertemplate="%{label}: %{value:,.0f} VNĐ<extra></extra>"))
+        fig.update_layout(height=340, margin=dict(t=30, b=10, l=10, r=10), paper_bgcolor="rgba(0,0,0,0)",
+                          font=dict(family="Be Vietnam Pro", color="#2E4558"),
+                          title=dict(text="Phân bổ chi phí", x=.5, font=dict(size=15)),
+                          legend=dict(orientation="h", y=-.08, x=.5, xanchor="center"),
+                          separators=",.",
+                          annotations=[dict(text=f"<b>{money(total)}</b><br>VNĐ", showarrow=False,
+                                            font=dict(size=14, family="JetBrains Mono"))])
+        st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+    with table_col:
+        st.html(f"""<table class="bd"><tr><th>Khoản chi</th><th>Cách tính (hệ số {style} = {k})</th><th style="text-align:right">VNĐ</th></tr>
 {body}<tr class="tot"><td>Tổng cộng</td><td></td><td class="n">{money(total)}</td></tr></table>
 <div class="src">Số liệu {city}: {linkify(row["source_note"])}</div>""")
 
-        # ---------- Địa điểm vui chơi ----------
-        section("vui-choi", "Đến nơi rồi chơi gì?", f"Địa điểm vui chơi ở {city}",
-                f"Giá vé tham khảo cho 1 người lớn. Khoản vui chơi ở trên là mức ước tính trung bình "
-                f"{money(row['activity_per_day'])} VNĐ/người/ngày, không phải tổng vé các điểm dưới đây.")
-        cards = ""
-        for _, a in atts[atts["city"] == city].iterrows():
-            q = quote(f"{a['place']}, {city}")
-            price = "Miễn phí" if a["ticket_price"] == 0 else f"{money(a['ticket_price'])} VNĐ"
-            note = a["source_note"] if isinstance(a["source_note"], str) else ""
-            cards += (f'<div class="att"><div class="top"><b>{html.escape(a["place"])}</b><span class="price">{price}</span></div>'
-                      f'<span class="cat">{html.escape(a["category"])}</span><p>{linkify(note)}</p>'
-                      f'<a href="https://www.google.com/maps/search/?api=1&query={q}" target="_blank">📍 Google Maps</a>'
-                      f'<a href="https://www.google.com/search?tbm=isch&q={q}" target="_blank">🖼️ Xem ảnh</a></div>')
-        st.html(f'<div class="atts">{cards}</div>' if cards else '<p class="hint">Chưa có dữ liệu địa điểm cho thành phố này.</p>')
+    # ---------- Địa điểm vui chơi ----------
+    section("vui-choi", "Đến nơi rồi chơi gì?", f"Địa điểm vui chơi ở {city}",
+            f"Giá vé tham khảo cho 1 người lớn. Khoản vui chơi ở trên là mức ước tính trung bình "
+            f"{money(row['activity_per_day'])} VNĐ/người/ngày, không phải tổng vé các điểm dưới đây.")
+    cards = ""
+    for _, a in atts[atts["city"] == city].iterrows():
+        q = quote(f"{a['place']}, {city}")
+        price = "Miễn phí" if a["ticket_price"] == 0 else f"{money(a['ticket_price'])} VNĐ"
+        note = a["source_note"] if isinstance(a["source_note"], str) else ""
+        pic = a.get("image") if isinstance(a.get("image"), str) and a.get("image") else row["image"]  # thiếu ảnh thì dùng ảnh thành phố
+        cards += (f'<div class="att"><div class="aimg" style="background-image:url(&quot;{html.escape(pic)}&quot;)"></div>'
+                  f'<div class="abody"><div class="top"><b>{html.escape(a["place"])}</b><span class="price">{price}</span></div>'
+                  f'<span class="cat">{html.escape(a["category"])}</span><p>{linkify(note)}</p>'
+                  f'<a href="https://www.google.com/maps/search/?api=1&query={q}" target="_blank">📍 Google Maps</a>'
+                  f'<a href="https://www.google.com/search?tbm=isch&q={q}" target="_blank">🖼️ Xem ảnh</a></div></div>')
+    st.html(f'<div class="atts">{cards}</div>' if cards else '<p class="hint">Chưa có dữ liệu địa điểm cho thành phố này.</p>')
 
 # ---------- Section 6: Cách tính chi phí ----------
-section("cach-tinh", "Minh bạch", "Chi phí được tính như thế nào?",
-        "Mỗi chuyến đi đều có nhiều khoản cần cân nhắc. Khám phá cách tụi mình ước tính chi phí di chuyển, "
-        "lưu trú, ăn uống và vui chơi để lên kế hoạch vừa túi tiền nhé!")
-with st.expander("Xem cách tính chi tiết"):
-    source = f" do nhóm tự tổng hợp từ {DATA_SOURCE}" if DATA_SOURCE else " do nhóm tự tổng hợp"
-    date = f" vào ngày {DATA_DATE}" if DATA_DATE else ""
-    st.html(f"""<div class="formula">
-<div><b>🚍 Di chuyển</b><code>giá vé khứ hồi mỗi người × số người (giá thật của máy bay, tàu, xe khách tùy tuyến; không nhân hệ số)</code></div>
-<div><b>🏨 Lưu trú</b><code>giá phòng mỗi đêm × số đêm × số phòng (2 người/phòng, làm tròn lên)</code></div>
-<div><b>🍜 Ăn uống</b><code>chi phí ăn mỗi ngày × số ngày × số người</code></div>
-<div><b>🎡 Vui chơi</b><code>mức vui chơi ước tính trung bình mỗi ngày × số ngày × số người</code></div>
-<div><b>🧮 Tổng chi phí</b><code>di chuyển + (lưu trú + ăn uống + vui chơi) × hệ số phong cách (0.8 / 1.0 / 1.4)</code></div>
-<div><b>⚖️ Còn dư/thiếu</b><code>ngân sách cả nhóm − tổng chi phí; chia số người ra mức mỗi người</code></div>
-</div>
-<p class="note"><b>Về dữ liệu:</b> Số liệu{source}{date}, chỉ mang tính tham khảo và dùng cho mục đích học tập. Ảnh thành phố từ Wikimedia Commons.</p>""")
+with st.container(key="band_calc"):
+    section("cach-tinh", "Minh bạch", "Chi phí được tính như thế nào?",
+            "Mỗi chuyến đi đều có nhiều khoản cần cân nhắc. Khám phá cách tụi mình ước tính chi phí di chuyển, "
+            "lưu trú, ăn uống và vui chơi để lên kế hoạch vừa túi tiền nhé!")
+    with st.expander("Xem cách tính chi tiết"):
+        source = f" do nhóm tự tổng hợp từ {DATA_SOURCE}" if DATA_SOURCE else " do nhóm tự tổng hợp"
+        date = f" vào ngày {DATA_DATE}" if DATA_DATE else ""
+        st.html(f"""<div class="formula">
+    <div><b>🚍 Di chuyển</b><code>giá vé khứ hồi mỗi người × số người (giá thật của máy bay, tàu, xe khách tùy tuyến; không nhân hệ số)</code></div>
+    <div><b>🏨 Lưu trú</b><code>giá phòng mỗi đêm × số đêm × số phòng (2 người/phòng, làm tròn lên)</code></div>
+    <div><b>🍜 Ăn uống</b><code>chi phí ăn mỗi ngày × số ngày × số người</code></div>
+    <div><b>🎡 Vui chơi</b><code>mức vui chơi ước tính trung bình mỗi ngày × số ngày × số người</code></div>
+    <div><b>🧮 Tổng chi phí</b><code>di chuyển + (lưu trú + ăn uống + vui chơi) × hệ số phong cách (0.8 / 1.0 / 1.4)</code></div>
+    <div><b>⚖️ Còn dư/thiếu</b><code>ngân sách cả nhóm − tổng chi phí; chia số người ra mức mỗi người</code></div>
+    </div>
+    <p class="note"><b>Về dữ liệu:</b> Số liệu{source}{date}, chỉ mang tính tham khảo và dùng cho mục đích học tập. Ảnh thành phố từ Wikimedia Commons.</p>""")
 
 # ---------- Section 7: Góp ý từ cộng đồng ----------
-section("cong-dong", "Góc cộng đồng", "Biết địa điểm nào hay? Chia sẻ cùng tụi mình nhé!",
-        "Chia sẻ địa điểm yêu thích, chi phí tham khảo và trải nghiệm của bạn để giúp cộng đồng "
-        "lên kế hoạch du lịch dễ dàng hơn.")
-CM_COLS = ["city", "place", "cost", "rating", "comment", "image"]
+with st.container(key="band_cm"):
+    section("cong-dong", "Góc cộng đồng", "Biết địa điểm nào hay? Chia sẻ cùng tụi mình nhé!",
+            "Chia sẻ địa điểm yêu thích, chi phí tham khảo và trải nghiệm của bạn để giúp cộng đồng "
+            "lên kế hoạch du lịch dễ dàng hơn.")
+    CM_COLS = ["city", "place", "cost", "rating", "comment", "image"]
 
 
-def load_community():
-    return pd.read_csv(COMMUNITY_CSV).reindex(columns=CM_COLS) if COMMUNITY_CSV.exists() \
-        else pd.DataFrame(columns=CM_COLS)
+    def load_community():
+        return pd.read_csv(COMMUNITY_CSV).reindex(columns=CM_COLS) if COMMUNITY_CSV.exists() \
+            else pd.DataFrame(columns=CM_COLS)
 
 
-f_col, l_col = st.columns([1, 1.2], gap="large")
-with f_col, st.form("gop_y", clear_on_submit=True):
-    f_city = st.selectbox("Thành phố", df["city"].tolist())
-    f_place = st.text_input("Tên địa điểm", max_chars=80)
-    f_cost = st.number_input("Chi phí tham khảo mỗi người (VNĐ)", min_value=0, max_value=50_000_000, step=10_000)
-    f_rate = st.slider("Đánh giá", 1, 5, 5)
-    f_cmt = st.text_area("Nhận xét", max_chars=300)
-    f_img = st.file_uploader("Ảnh (không bắt buộc)", type=["jpg", "jpeg", "png", "webp"])
-    if st.form_submit_button("Gửi góp ý", type="primary"):
-        img_name, img_ok = "", True
-        if f_img:
-            try:
-                Image.open(f_img).verify()  # chặn file không phải ảnh đổi đuôi; giới hạn 5 MB ở config.toml
-            except Exception:
-                img_ok = False
-        if not f_place.strip():
-            st.warning("Bạn nhập tên địa điểm giúp tụi mình nhé!")
-        elif not img_ok:
-            st.warning("Ảnh không hợp lệ, bạn chọn ảnh khác nhé!")
-        else:
-            # shortcut: lưu file CSV cạnh app; Streamlit Cloud xoá file này khi app khởi động lại, cần lâu dài thì chuyển sang Google Sheet
+    f_col, l_col = st.columns([1, 1.2], gap="large")
+    with f_col, st.form("gop_y", clear_on_submit=True):
+        f_city = st.selectbox("Thành phố", df["city"].tolist())
+        f_place = st.text_input("Tên địa điểm", max_chars=80)
+        f_cost = st.number_input("Chi phí tham khảo mỗi người (VNĐ)", min_value=0, max_value=50_000_000, step=10_000)
+        f_rate = st.slider("Đánh giá", 1, 5, 5)
+        f_cmt = st.text_area("Nhận xét", max_chars=300)
+        f_img = st.file_uploader("Ảnh (không bắt buộc)", type=["jpg", "jpeg", "png", "webp"])
+        if st.form_submit_button("Gửi góp ý", type="primary"):
+            img_name, img_ok = "", True
             if f_img:
-                COMMUNITY_IMG.mkdir(exist_ok=True)
-                img_name = uuid4().hex + Path(f_img.name).suffix.lower()
-                (COMMUNITY_IMG / img_name).write_bytes(f_img.getvalue())
-            new = pd.DataFrame([[f_city, f_place.strip(), f_cost, f_rate, f_cmt.strip(), img_name]], columns=CM_COLS)
-            pd.concat([load_community(), new]).to_csv(COMMUNITY_CSV, index=False)
-            st.success("Cảm ơn bạn! Góp ý đã được ghi lại.")
-with l_col:
-    cm_city = st.selectbox("Xem góp ý cho thành phố", df["city"].tolist(), key="cm_city")
-    cm = load_community()
-    cm = cm[cm["city"] == cm_city]
-    if cm.empty:
-        st.html(f'<p class="hint">Chưa có góp ý cho {cm_city}. Bạn là người đầu tiên nhé!</p>')
-    for _, g in cm.iloc[::-1].head(10).iterrows():
-        cmt = html.escape(g["comment"]) if isinstance(g["comment"], str) else ""
-        st.html(f'<div class="cm-card"><b>{html.escape(str(g["place"]))}</b> · {cm_city}<br>'
-                f'💰 ~{money(g["cost"])} VNĐ/người · {"⭐" * int(g["rating"])}<br>'
-                f'<span style="color:var(--muted)">{"“" + cmt + "”" if cmt else ""}</span></div>')
-        pic = COMMUNITY_IMG / Path(str(g["image"])).name if isinstance(g["image"], str) and g["image"] else None
-        if pic and pic.exists():
-            st.image(str(pic), width=320)
-    st.caption("Chi phí do người dùng nhập chưa được kiểm chứng, nên chỉ hiển thị ở mục riêng, "
-               "không đưa vào phép tính ngân sách chính.")
+                try:
+                    Image.open(f_img).verify()  # chặn file không phải ảnh đổi đuôi; giới hạn 5 MB ở config.toml
+                except Exception:
+                    img_ok = False
+            if not f_place.strip():
+                st.warning("Bạn nhập tên địa điểm giúp tụi mình nhé!")
+            elif not img_ok:
+                st.warning("Ảnh không hợp lệ, bạn chọn ảnh khác nhé!")
+            else:
+                # shortcut: lưu file CSV cạnh app; Streamlit Cloud xoá file này khi app khởi động lại, cần lâu dài thì chuyển sang Google Sheet
+                if f_img:
+                    COMMUNITY_IMG.mkdir(exist_ok=True)
+                    img_name = uuid4().hex + Path(f_img.name).suffix.lower()
+                    (COMMUNITY_IMG / img_name).write_bytes(f_img.getvalue())
+                new = pd.DataFrame([[f_city, f_place.strip(), f_cost, f_rate, f_cmt.strip(), img_name]], columns=CM_COLS)
+                pd.concat([load_community(), new]).to_csv(COMMUNITY_CSV, index=False)
+                st.success("Cảm ơn bạn! Góp ý đã được ghi lại.")
+    with l_col:
+        cm_city = st.selectbox("Xem góp ý cho thành phố", df["city"].tolist(), key="cm_city")
+        cm = load_community()
+        cm = cm[cm["city"] == cm_city]
+        if cm.empty:
+            st.html(f'<p class="hint">Chưa có góp ý cho {cm_city}. Bạn là người đầu tiên nhé!</p>')
+        for _, g in cm.iloc[::-1].head(10).iterrows():
+            cmt = html.escape(g["comment"]) if isinstance(g["comment"], str) else ""
+            st.html(f'<div class="cm-card"><b>{html.escape(str(g["place"]))}</b> · {cm_city}<br>'
+                    f'💰 ~{money(g["cost"])} VNĐ/người · {"⭐" * int(g["rating"])}<br>'
+                    f'<span style="color:var(--muted)">{"“" + cmt + "”" if cmt else ""}</span></div>')
+            pic = COMMUNITY_IMG / Path(str(g["image"])).name if isinstance(g["image"], str) and g["image"] else None
+            if pic and pic.exists():
+                st.image(str(pic), width=320)
+        st.caption("Chi phí do người dùng nhập chưa được kiểm chứng, nên chỉ hiển thị ở mục riêng, "
+                   "không đưa vào phép tính ngân sách chính.")
+
+
+# ---------- Hiệu ứng: hiện dần khi cuộn, đếm số chạy, tự cuộn tới bước tiếp theo ----------
+st.html("""<script>
+(function () {
+  if (window.__ddvt) return; window.__ddvt = 1;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const SEL = '.sec-head,.big-head,.inspo-txt,.tile,.trust span,.dcard,.ticket,.status,.fixbox,.bd,' +
+              '[data-testid="stPlotlyChart"],.att,.formula>div,.cm-card,.foot';
+  document.documentElement.classList.add('js-rv');
+  const fmt = n => Math.round(n).toLocaleString('de-DE');
+  const countUp = el => {
+    const v = +el.dataset.count, t0 = performance.now();
+    const step = t => { const k = Math.min((t - t0) / 1100, 1);
+      el.textContent = fmt(v * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(es => {
+    let n = 0;
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target; io.unobserve(el);
+      if (el.dataset.count) return countUp(el);
+      el.style.transitionDelay = (n++ % 6) * 90 + 'ms';
+      el.classList.add('in');
+      setTimeout(() => { el.classList.remove('rv', 'in'); el.style.transitionDelay = ''; }, 1400);
+    });
+  }, {threshold: .12});
+  const scan = () => {
+    document.querySelectorAll(SEL).forEach(el => {
+      if (el.dataset.rv) return; el.dataset.rv = 1; el.classList.add('rv'); io.observe(el); });
+    document.querySelectorAll('[data-count]:not([data-cv])').forEach(el => { el.dataset.cv = 1; io.observe(el); });
+  };
+  let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(scan, 60); })
+    .observe(document.body, {childList: true, subtree: true});
+  scan();
+})();
+</script>""", unsafe_allow_javascript=True)
+target = ss.pop("scroll_to", None)
+if target:
+    ss.nonce = ss.get("nonce", 0) + 1
+    st.html(f"""<script>/* {ss.nonce} */
+setTimeout(() => document.getElementById("{target}")?.scrollIntoView({{behavior: "smooth", block: "start"}}), 250);
+</script>""", unsafe_allow_javascript=True)
 
 # ---------- Section 8: Về dự án & Footer ----------
 team = f" của nhóm {TEAM_NAME}" if TEAM_NAME else ""
