@@ -4,3 +4,4 @@ __pycache__/
 .omc/
 *.docx
 data/community.csv
+data/community_img/
